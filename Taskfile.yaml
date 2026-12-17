@@ -1,0 +1,22 @@
+version: '3'
+
+silent: true
+
+# config/.env is local to the machine and not in git (see config/.env.example).
+dotenv:
+  - ./config/.env
+
+includes:
+  git: ./Taskfile.git.yaml
+  setup: ./Taskfile.setup.yaml
+  docker: ./Taskfile.docker.yaml
+
+vars:
+  WORKSPACE: '{{default ".." .WORKSPACE}}'
+  ENV: '{{default "dev" .ENV}}'
+  PREFIX: '{{default "toolf" .PREFIX}}'
+  CONFIG_DIR: '{{default "config" .CONFIG_DIR}}'
+  PROJECT: '{{default "cjs" .PROJECT}}'
+  APP_HOST: '{{default "localhost" .APP_HOST}}'
+  # SSH host that replaces github.com in the repo URLs of workspace.yaml (an alias from ~/.ssh/config).
+  GIT_HOST: '{{default "github.com" .GIT_HOST}}'
