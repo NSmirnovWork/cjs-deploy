@@ -43,3 +43,11 @@ projects:
       stage: master
       prod: master
     precommit: false
+  demo:
+    # Playwright feature tour and end-to-end check (TASK-037); runs against the docker stack.
+    repo: git@github.com:NSmirnovWork/cjs-demo.git
+    branches:
+      dev: master
+      stage: master
+      prod: master
+    precommit: false

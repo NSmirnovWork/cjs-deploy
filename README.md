@@ -18,7 +18,7 @@ task setup:setup                     # clone or update all repos of config/works
 task git:clone NAME=app              # one repo
 ```
 
-The repos are cloned next to `deploy/`: `app`, `app-fe`, `docker`, `app-proxy`, `toolf-lib`, `toolf-fe-lib`.
+The repos are cloned next to `deploy/`: `app`, `app-fe`, `docker`, `app-proxy`, `demo`, `toolf-lib`, `toolf-fe-lib`.
 `ENV=stage task setup:setup` selects the branches of another environment (default `dev`).
 
 The sync never discards local work: it pulls fast-forward only and does not switch the branch of a repo that has
