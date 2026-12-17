@@ -41,5 +41,5 @@ The docker tasks need `docker/docker-compose.yaml` and `docker/.env.local`. Crea
 cp ../docker/.env.local.example ../docker/.env.local
 ```
 
-The app is then at http://localhost:8080 (API at `/api/`). `docker/.env` (written by `setup:setup`) names the compose
+The app is then at http://localhost:8090 (API at `/api/`). `docker/.env` (written by `setup:setup`) names the compose
 project; the tasks pass both env files to compose.
