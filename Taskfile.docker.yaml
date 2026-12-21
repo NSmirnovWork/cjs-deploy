@@ -61,6 +61,17 @@ tasks:
         cd "{{.WORKSPACE}}/docker"
         {{.COMPOSE}} exec -T app python -m cjs.scripts.update_acl_permissions
 
+  cert:
+    desc: Issue the Let's Encrypt certificate for the public name and enable HTTPS (port 80 must be reachable from the internet)
+    vars:
+      DOMAIN: '{{.DOMAIN | default "cjs.toolf.com.ua"}}'
+    cmds:
+      - |
+        cd "{{.WORKSPACE}}/docker"
+        {{.COMPOSE}} up -d nginx certbot
+        {{.COMPOSE}} run --rm --entrypoint certbot certbot certonly --webroot -w /var/www/certbot -d {{.DOMAIN}} --agree-tos --register-unsafely-without-email --non-interactive {{.CLI_ARGS}}
+        {{.COMPOSE}} restart nginx
+
   cache:clear:
     desc: Clear Valkey cache
     cmds:
